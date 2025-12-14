@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ temple_name }} - Temple Explorer</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'explorer/style.css' %}">
+    <style>
+        /* NEW STYLES for Map Button */
+        .map-btn {
+            display: inline-block;
+            padding: 10px 15px;
+            /* Change this color to match your aesthetic, e.g., a deep red or earthy tone */
+            background-color: #B71C1C; /* Deep Red */
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 25px;
+            transition: background-color 0.3s;
+        }
+        .map-btn:hover {
+            /* Hover effect color */
+            background-color: #FFC107; /* Warm Yellow/Gold */
+            color: #333; /* Dark text on hover */
+        }
+
+        /* Existing style for back button for consistency */
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 15px;
+            background-color: #6c757d; 
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{ temple_name }}</h1>
+
+        {% comment %} Temple Image {% endcomment %}
+        <img src="{% static 'explorer/images/'|add:info.image %}" alt="{{ temple_name }}" style="width:50%;max-width:400px;display:block;margin:20px auto;border-radius:15px;box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+
+        {% comment %} =============================================== {% endcomment %}
+        {% comment %} MAP LINK SECTION (Color Updated) {% endcomment %}
+        {% comment %} =============================================== {% endcomment %}
+        {% if info.coords %}
+            <div style="text-align: center;">
+                <p style="font-size: 1.1em; font-weight: 500;">📍 Find the location easily:</p>
+                <a 
+                    href="https://www.google.com/maps/search/?api=1&query={{ temple_name|urlencode }},+Andhra+Pradesh" 
+                    target="_blank" 
+                    class="map-btn"
+                >
+                    🗺️ View on Google Maps
+                </a>
+            </div>
+        {% endif %}
+        {% comment %} =============================================== {% endcomment %}
+
+        <h3>Description:</h3>
+        {% comment %} Using |safe filter to render bold tags from views.py {% endcomment %}
+        <p>{{ info.description | safe }}</p>
+
+        <h3>Famous Prasadam:</h3>
+        <p>{{ info.prasadam }}</p>
+
+        <h3>Nearby Temples / Attractions:</h3>
+        <ul>
+            {% for nearby in info.nearby %}
+                <li>{{ nearby }}</li>
+            {% endfor %}
+        </ul>
+
+        {% comment %} The 'back' button uses the state parameter to return to the correct state list {% endcomment %}
+        <a class="back-btn" href="{% url 'temples' %}?state=Andhra Pradesh">← Back to Andhra Pradesh Temples</a>
+    </div>
+</body>
+</html>

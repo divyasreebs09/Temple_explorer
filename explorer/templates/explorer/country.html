@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Temple Explorer</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'explorer/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>🛕 Temple Explorer</h1>
+        <h3>Select Country</h3>
+
+        <!-- India button linking to states page -->
+        <a class="btn" href="{% url 'states' %}?country=India">India</a>
+        
+        <!-- Optional: add more countries later -->
+        <!-- <a class="btn" href="{% url 'states' %}?country=OtherCountry">Other Country</a> -->
+    </div>
+</body>
+</html>

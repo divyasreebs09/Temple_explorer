@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Temple Explorer - States</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'explorer/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>🛕 Temple Explorer</h1>
+        <h3>Select State</h3>
+
+        {% for state in states %}
+            <a class="btn" href="{% url 'temples' %}?state={{ state }}">{{ state }}</a><br>
+        {% endfor %}
+
+        <br>
+        <a class="back-btn" href="{% url 'country' %}">Back to Countries</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Temple Explorer - {{ state }}</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'explorer/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>🛕 Temples in {{ state }}</h1>
+
+        <div class="temple-grid">
+            {% for temple in temples %}
+                <a href="{% url 'temple_detail' %}?temple={{ temple.name }}">
+                    <div class="temple-card">
+                        <img src="{% static 'explorer/images/'|add:temple.image %}" alt="{{ temple.name }}">
+                        <h4>{{ temple.name }}</h4>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+
+        <a class="back-btn" href="{% url 'states' %}?country=India">Back to States</a>
+    </div>
+</body>
+</html>
